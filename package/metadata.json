@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "terreverte-world-splash",
+        "Name": "Terreverte World Loading",
+        "Name[es]": "Terreverte Creando el mundo",
+        "Description": "Login splash where the chunks of a new block world appear",
+        "Description[es]": "Pantalla de inicio donde aparecen los chunks de un mundo nuevo de bloques",
+        "Category": "",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}
