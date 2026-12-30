@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2025 Samsu-F
 // SPDX-FileCopyrightText: 2026 ARVV-source
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The chunks of a new world, generated from the center out.
@@ -7,7 +8,6 @@ Image {
     id: root
     source: "images/background.png"
     fillMode: Image.PreserveAspectCrop
-    smooth: false // big square pixels
 
     // Plasma sets it from 1 to 6. The first ones pass in an instant, so the animation runs on its own
     // and this only hurries the end.
@@ -18,13 +18,15 @@ Image {
     NumberAnimation { id: slow; target: root; property: "progress"; from: 0; to: 0.96; duration: 9000; easing.type: Easing.OutQuad; running: true }
     NumberAnimation { id: finish; target: root; property: "progress"; to: 1; duration: 350 }
 
-    readonly property string percent: Math.floor(progress * 100) + "%"
-    Digits { x: number.x + dot; y: number.y + dot; dot: number.dot; text: root.percent; color: "#3f3f3f" } // shadow
-    Digits {
-        id: number
+    FontLoader { id: pixelFont; source: "resources/MinecraftRegular-Bmg3.otf" }
+
+    Text {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: map.top; bottomMargin: map.cell * 2 }
-        dot: Math.max(2, Math.round(root.height * 0.0028))
-        text: root.percent
+        text: Math.floor(root.progress * 100) + "%"
+        color: "white"
+        style: Text.Raised
+        styleColor: "#3f3f3f"
+        font { family: pixelFont.name; pixelSize: Math.round(root.height * 0.026) }
     }
 
     Rectangle { anchors { fill: map; margins: -map.cell } color: "black" }

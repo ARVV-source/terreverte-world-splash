@@ -14,11 +14,12 @@ To see it without logging out: `ksplashqml terreverte-world-splash --test`
 ## How it works
 
 - Plasma goes through its first loading stages in an instant, so a splash with one picture per stage looks frozen. Here the animation runs on its own, and closes when the desktop is ready. It does not make the login longer.
-- Everything is drawn from code: the chunks and the numbers in QML, and the soil with `tools/make-background.py`. No files from the game, and no fonts.
+- The chunks are drawn live in QML, with the colors of the game.
 
 ## Credits
 
-Inspired by [Minecraft World Loading KDE Splash](https://github.com/Samsu-F/minecraftworldloading-kde-splash) by Samsu-F.
+- Based on [Minecraft World Loading KDE Splash](https://github.com/Samsu-F/minecraftworldloading-kde-splash) by Samsu-F (GPLv3). The background comes from there.
+- Font: Minecraft Regular by Jacob Debono (JDGraphics Fonts), marked by its author as free for commercial use.
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
